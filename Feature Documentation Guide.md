@@ -92,11 +92,11 @@ Frame as task → location. Focus on the 4-6 most likely changes. Be specific en
 ### Node Naming
 ```mermaid
 graph LR
-    UserAction[Tap FAB]         %% User actions
-    Process(Process Video)       %% Processing steps  
-    Store[(Session Store)]       %% Storage/Database
-    Decision{Has Permission?}    %% Decision points
-    State[[App State]]          %% Runtime state
+    UserAction[Tap FAB] --> Decision{Has Permission?}
+    Decision -->|Yes| Process(Process Video)
+    Decision -->|No| UserAction
+    Process --> Store[(Session Store)]
+    Process --> State[[App State]]
 ```
 
 ### Show Non-Linearity
